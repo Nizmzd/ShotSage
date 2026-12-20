@@ -1,0 +1,318 @@
+{
+  "fastapi==0.168.2": {
+    "dir": "fastapi-0.168.2",
+    "files": [
+      "fastapi-0.168.2/LICENSE"
+    ]
+  },
+  "uvicorn==0.58.0": {
+    "dir": "uvicorn-0.58.0",
+    "files": [
+      "uvicorn-0.58.0/LICENSE.md"
+    ]
+  },
+  "pydantic==2.14.4": {
+    "dir": "pydantic-2.14.4",
+    "files": [
+      "pydantic-2.14.4/LICENSE"
+    ]
+  },
+  "pydantic_core==2.50.5": {
+    "dir": "pydantic_core-2.50.5",
+    "files": [
+      "pydantic_core-2.50.5/LICENSE"
+    ]
+  },
+  "starlette==1.10.0": {
+    "dir": "starlette-1.10.0",
+    "files": [
+      "starlette-1.10.0/LICENSE.md"
+    ]
+  },
+  "anyio==4.16.0": {
+    "dir": "anyio-4.16.0",
+    "files": [
+      "anyio-4.16.0/LICENSE"
+    ]
+  },
+  "h11==0.16.0": {
+    "dir": "h11-0.16.0",
+    "files": [
+      "h11-0.16.0/LICENSE.txt"
+    ]
+  },
+  "click==8.5.1": {
+    "dir": "click-8.5.1",
+    "files": [
+      "click-8.5.1/LICENSE.txt"
+    ]
+  },
+  "httptools==0.9.0": {
+    "dir": "httptools-0.9.0",
+    "files": [
+      "httptools-0.9.0/LICENSE",
+      "httptools-0.9.0/LICENSE-MIT"
+    ]
+  },
+  "websockets==17.4": {
+    "dir": "websockets-17.4",
+    "files": [
+      "websockets-17.4/LICENSE"
+    ]
+  },
+  "watchfiles==1.3.0": {
+    "dir": "watchfiles-1.3.0",
+    "files": [
+      "watchfiles-1.3.0/LICENSE"
+    ]
+  },
+  "python-dotenv==1.2.4": {
+    "dir": "python-dotenv-1.2.4",
+    "files": [
+      "python-dotenv-1.2.4/LICENSE"
+    ]
+  },
+  "PyYAML==6.0.5": {
+    "dir": "PyYAML-6.0.5",
+    "files": [
+      "PyYAML-6.0.5/LICENSE"
+    ]
+  },
+  "colorama==0.4.6": {
+    "dir": "colorama-0.4.6",
+    "files": [
+      "colorama-0.4.6/LICENSE.txt"
+    ]
+  },
+  "typing_extensions==4.16.0": {
+    "dir": "typing_extensions-4.16.0",
+    "files": [
+      "typing_extensions-4.16.0/LICENSE"
+    ]
+  },
+  "typing-inspection==0.4.5": {
+    "dir": "typing-inspection-0.4.5",
+    "files": [
+      "typing-inspection-0.4.5/LICENSE"
+    ]
+  },
+  "annotated-types==0.8.0": {
+    "dir": "annotated-types-0.8.0",
+    "files": [
+      "annotated-types-0.8.0/LICENSE"
+    ]
+  },
+  "annotated-doc==0.0.7": {
+    "dir": "annotated-doc-0.0.7",
+    "files": [
+      "annotated-doc-0.0.7/LICENSE"
+    ]
+  },
+  "opentelemetry-api==1.46.2": {
+    "dir": "opentelemetry-api-1.46.2",
+    "files": [
+      "opentelemetry-api-1.46.2/LICENSE"
+    ]
+  },
+  "requests==2.34.2": {
+    "dir": "requests-2.34.2",
+    "files": [
+      "requests-2.34.2/LICENSE",
+      "requests-2.34.2/NOTICE"
+    ]
+  },
+  "charset-normalizer==3.5.3": {
+    "dir": "charset-normalizer-3.5.3",
+    "files": [
+      "charset-normalizer-3.5.3/LICENSE"
+    ]
+  },
+  "idna==3.22": {
+    "dir": "idna-3.22",
+    "files": [
+      "idna-3.22/LICENSE.md"
+    ]
+  },
+  "urllib3==2.8.1": {
+    "dir": "urllib3-2.8.1",
+    "files": [
+      "urllib3-2.8.1/LICENSE.txt"
+    ]
+  },
+  "certifi==2026.11.20": {
+    "dir": "certifi-2026.11.20",
+    "files": [
+      "certifi-2026.11.20/LICENSE"
+    ]
+  },
+  "deprecation==2.1.0": {
+    "dir": "deprecation-2.1.0",
+    "files": [
+      "deprecation-2.1.0/LICENSE"
+    ]
+  },
+  "packaging==26.4": {
+    "dir": "packaging-26.4",
+    "files": [
+      "packaging-26.4/LICENSE",
+      "packaging-26.4/LICENSE.APACHE",
+      "packaging-26.4/LICENSE.BSD"
+    ]
+  },
+  "tqdm==4.70.2": {
+    "dir": "tqdm-4.70.2",
+    "files": [
+      "tqdm-4.70.2/LICENCE"
+    ]
+  },
+  "lance-namespace==0.13.0": {
+    "dir": "lance-namespace-0.13.0",
+    "files": [
+      "lance-namespace-0.13.0/NOTICE.txt"
+    ]
+  },
+  "lance-namespace-urllib3-client==0.13.0": {
+    "dir": "lance-namespace-urllib3-client-0.13.0",
+    "files": [
+      "lance-namespace-urllib3-client-0.13.0/NOTICE.txt"
+    ]
+  },
+  "httpx2==2.18.1": {
+    "dir": "httpx2-2.18.1",
+    "files": [
+      "httpx2-2.18.1/LICENSE.md"
+    ]
+  },
+  "httpcore2==2.18.1": {
+    "dir": "httpcore2-2.18.1",
+    "files": [
+      "httpcore2-2.18.1/LICENSE.md"
+    ]
+  },
+  "python-dateutil==4.0.0": {
+    "dir": "python-dateutil-4.0.0",
+    "files": [
+      "python-dateutil-4.0.0/AUTHORS.md",
+      "python-dateutil-4.0.0/LICENSE"
+    ]
+  },
+  "tzdata==2026.6": {
+    "dir": "tzdata-2026.6",
+    "files": [
+      "tzdata-2026.6/LICENSE",
+      "tzdata-2026.6/LICENSE_APACHE"
+    ]
+  },
+  "cffi==2.1.1": {
+    "dir": "cffi-2.1.1",
+    "files": [
+      "cffi-2.1.1/LICENSE"
+    ]
+  },
+  "pycparser==3.12": {
+    "dir": "pycparser-3.12",
+    "files": [
+      "pycparser-3.12/LICENSE"
+    ]
+  },
+  "pythonnet==3.2.1": {
+    "dir": "pythonnet-3.2.1",
+    "files": [
+      "pythonnet-3.2.1/AUTHORS.md",
+      "pythonnet-3.2.1/LICENSE"
+    ]
+  },
+  "clr_loader==0.3.1": {
+    "dir": "clr_loader-0.3.1",
+    "files": [
+      "clr_loader-0.3.1/LICENSE"
+    ]
+  },
+  "proxy_tools==0.1.0": {
+    "dir": "proxy_tools-0.1.0",
+    "files": [
+      "proxy_tools-0.1.0/NOTICE.txt"
+    ]
+  },
+  "bottle==0.13.5": {
+    "dir": "bottle-0.13.5",
+    "files": [
+      "bottle-0.13.5/LICENSE"
+    ]
+  },
+  "setuptools==84.2.1": {
+    "dir": "setuptools-84.2.1",
+    "files": [
+      "setuptools-84.2.1/LICENSE",
+      "setuptools-84.2.1/LICENSE.APACHE",
+      "setuptools-84.2.1/LICENSE.BSD",
+      "setuptools-84.2.1/LICENSE.txt"
+    ]
+  },
+  "pillow==13.0.0": {
+    "dir": "pillow-13.0.0",
+    "files": [
+      "pillow-13.0.0/LICENSE"
+    ]
+  },
+  "rawpy==0.28.0": {
+    "dir": "rawpy-0.28.0",
+    "files": [
+      "rawpy-0.28.0/LICENSE",
+      "rawpy-0.28.0/LICENSE.LibRaw"
+    ]
+  },
+  "ExifRead==3.5.1": {
+    "dir": "ExifRead-3.5.1",
+    "files": [
+      "ExifRead-3.5.1/LICENSE"
+    ]
+  },
+  "numpy==2.5.5": {
+    "dir": "numpy-2.5.5",
+    "files": [
+      "numpy-2.5.5/licenses/license.txt",
+      "numpy-2.5.5/licenses/numpy/_core/include/numpy/libdivide/license.txt",
+      "numpy-2.5.5/licenses/numpy/_core/src/common/pythoncapi-compat/copying",
+      "numpy-2.5.5/licenses/numpy/_core/src/highway/license",
+      "numpy-2.5.5/licenses/numpy/_core/src/multiarray/dragon4_license.txt",
+      "numpy-2.5.5/licenses/numpy/_core/src/npysort/x86-simd-sort/license.md",
+      "numpy-2.5.5/licenses/numpy/_core/src/umath/svml/license",
+      "numpy-2.5.5/licenses/numpy/fft/pocketfft/license.md",
+      "numpy-2.5.5/licenses/numpy/linalg/lapack_lite/license.txt",
+      "numpy-2.5.5/licenses/numpy/ma/license",
+      "numpy-2.5.5/licenses/numpy/random/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/distributions/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/mt19937/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/pcg64/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/philox/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/sfc64/license.md",
+      "numpy-2.5.5/licenses/numpy/random/src/splitmix64/license.md"
+    ]
+  },
+  "lancedb==0.42.1": {
+    "dir": "lancedb-0.42.1",
+    "files": [
+      "lancedb-0.42.1/LICENSE"
+    ]
+  },
+  "pyarrow==26.0.1": {
+    "dir": "pyarrow-26.0.1",
+    "files": [
+      "pyarrow-26.0.1/LICENSE.txt",
+      "pyarrow-26.0.1/NOTICE.txt"
+    ]
+  },
+  "pywebview==6.2.1": {
+    "dir": "pywebview-6.2.1",
+    "files": [
+      "pywebview-6.2.1/LICENSE"
+    ]
+  },
+  "pyinstaller==6.22.3": {
+    "dir": "pyinstaller-6.22.3",
+    "files": [
+      "pyinstaller-6.22.3/COPYING.txt"
+    ]
+  }
+}

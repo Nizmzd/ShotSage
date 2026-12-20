@@ -1,0 +1,4 @@
+lance-namespace-urllib3-client 0.13.0
+License: Apache-2.0
+Apache-2.0（见 _standard/Apache-2.0.txt；源码 https://github.com/lancedb/lance-namespace ）
+Project: Repository, https://github.com/lance-format/lance-namespace

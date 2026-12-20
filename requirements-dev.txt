@@ -1,0 +1,3 @@
+# 开发 / 打包 / 测试依赖
+-r requirements.txt
+pyinstaller==6.22.3

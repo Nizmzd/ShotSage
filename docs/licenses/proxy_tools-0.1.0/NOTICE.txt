@@ -1,0 +1,4 @@
+proxy_tools 0.1.0
+License: MIT
+MIT（见 _standard/MIT.txt；源码 https://github.com/jtushman/proxy_tools ）
+Project: http://github.com/jtushman/proxy_tools

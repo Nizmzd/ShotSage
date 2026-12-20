@@ -1,0 +1,7 @@
+InsightFace buffalo_l — EXCLUDED from public packages
+
+The InsightFace pretrained models (buffalo_l: det_10g.onnx, w600k_r50.onnx, 2d106det.onnx,
+genderage.onnx, 1k3d68.onnx) are licensed for NON-COMMERCIAL RESEARCH use only by
+InsightFace / its authors. They are NOT enabled in ShotSage v0.6.0 and are NOT included
+in any public source repository or release package produced by scripts/prepare_release.py.
+Do not add them to public release artifacts without reviewing the upstream license.

@@ -1,0 +1,65 @@
+{
+  "_comment": "核心模型文件清单（ShotSage v0.6.0 实测哈希）。模型权重不随仓库分发；urls 为各源的直链，下载后强制校验 size + SHA256。",
+  "version": 1,
+  "sources": [
+    {"id": "modelscope", "name": "ModelScope（国内推荐）", "desc": "Qwen2.5-VL 走 ModelScope 直链；EmbeddingGemma 自动使用国内镜像"},
+    {"id": "hf-mirror", "name": "hf-mirror（国内 HuggingFace 镜像）", "desc": "两个模型均可用，国内访问较快"},
+    {"id": "huggingface", "name": "HuggingFace（海外官方源）", "desc": "海外网络推荐"},
+    {"id": "local", "name": "本地已有模型文件夹", "desc": "从你已下载好的 models 目录复制（校验后落位），无需联网"},
+    {"id": "custom", "name": "自定义镜像地址", "desc": "按 <基址>/<模型目录>/<文件名> 拉取"}
+  ],
+  "models": [
+    {
+      "id": "qwen2.5-vl-7b",
+      "name": "Qwen2.5-VL-7B-Instruct（视觉识别）",
+      "role": "图片识别 + 质量评估 + 专题评审",
+      "license": "Apache-2.0",
+      "model_card": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+      "require_consent": true,
+      "target_dir": "qwen2.5-vl-7b",
+      "files": [
+        {
+          "name": "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+          "size": 4683072384,
+          "sha256": "d16776dcd9a28d42758c2958ed3a752aabf20a305252cd64ff2be72b4a78c503",
+          "urls": {
+            "huggingface": "https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+            "hf-mirror": "https://hf-mirror.com/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
+            "modelscope": "https://modelscope.cn/api/v1/models/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/repo?Revision=master&FilePath=Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf"
+          }
+        },
+        {
+          "name": "mmproj-F16.gguf",
+          "size": 1354163040,
+          "sha256": "987dd0733033fb5dd9b124d1ca926ae865572e432384eee7618b2eec3e735e17",
+          "urls": {
+            "huggingface": "https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/mmproj-F16.gguf",
+            "hf-mirror": "https://hf-mirror.com/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/mmproj-F16.gguf",
+            "modelscope": "https://modelscope.cn/api/v1/models/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/repo?Revision=master&FilePath=mmproj-F16.gguf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "embeddinggemma-300m",
+      "name": "EmbeddingGemma-300M（搜索嵌入）",
+      "role": "自然语言搜索 768 维文本向量",
+      "license": "Gemma Terms of Use（非 OSI 许可，使用前请阅读并同意）",
+      "license_url": "https://ai.google.dev/gemma/terms",
+      "model_card": "https://huggingface.co/google/embeddinggemma-300m",
+      "require_consent": true,
+      "target_dir": "embeddinggemma",
+      "files": [
+        {
+          "name": "embeddinggemma-300M-Q8_0.gguf",
+          "size": 333590944,
+          "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+          "urls": {
+            "huggingface": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+            "hf-mirror": "https://hf-mirror.com/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf"
+          }
+        }
+      ]
+    }
+  ]
+}

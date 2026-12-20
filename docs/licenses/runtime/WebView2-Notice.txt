@@ -1,0 +1,7 @@
+Microsoft Edge WebView2 Runtime — Notice
+
+The desktop UI uses pywebview with the Microsoft Edge WebView2 Runtime, which is a
+system component of Windows 10/11 (not bundled in this repository/release). Use of
+WebView2 is subject to Microsoft terms:
+- https://learn.microsoft.com/microsoft-edge/webview2/
+- https://www.microsoft.com/licensing/

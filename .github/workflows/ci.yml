@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main, opensource]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Python syntax check
+        run: python -m compileall -q app desktop scripts tests
+      - name: Frontend syntax check
+        run: node --check app/web/app.js
+      - name: Unit tests (no GPU / no models)
+        run: python -m unittest discover -s tests -v
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
+      - name: Build onedir package (no models)
+        run: python -m PyInstaller packaging/media_search.spec --noconfirm --distpath dist_ci --workpath build_ci
+      - name: Verify executable exists
+        run: python -c "from pathlib import Path; p=Path('dist_ci/ShotSage/ShotSage.exe'); assert p.exists() and p.stat().st_size > 10_000_000, 'exe missing'; print('exe ok', p.stat().st_size)"
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShotSage-win64-no-models
+          path: dist_ci/ShotSage
+          retention-days: 7

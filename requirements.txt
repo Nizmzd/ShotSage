@@ -1,0 +1,12 @@
+# ShotSage 运行时依赖（Windows x64 / Python 3.12，版本锁定为 v0.6.0 实测通过版本）
+fastapi==0.168.2
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+requests==2.34.2
+pillow==13.0.0
+rawpy==0.28.0
+exifread==3.5.1
+numpy==2.5.5
+lancedb==0.42.1
+pyarrow==26.0.1
+pywebview==6.2.1

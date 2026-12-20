@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotSage 操作手册 v0.6.0</title>
+<style>
+  :root { --brand:#4f46e5; --text:#1f2329; --muted:#6b7280; --line:#e6e8ec; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif; line-height:1.85; font-size:15px; }
+  .layout { display:flex; max-width:1200px; margin:0 auto; gap:28px; padding:28px 20px 60px; }
+  nav.toc { width:212px; flex:0 0 212px; position:sticky; top:24px; align-self:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; box-shadow:0 1px 3px rgba(16,24,40,.05); }
+  nav.toc .t { font-size:12px; color:var(--muted); letter-spacing:.6px; margin:0 0 8px 8px; }
+  nav.toc a { display:block; padding:6px 10px; border-radius:8px; color:#3a4150; text-decoration:none; font-size:13.5px; }
+  nav.toc a:hover { background:#eef0ff; color:var(--brand); }
+  main { flex:1; min-width:0; background:#fff; border:1px solid var(--line); border-radius:16px; padding:40px 46px 50px; box-shadow:0 2px 8px rgba(16,24,40,.05); }
+  header.cover { border-bottom:1px solid var(--line); padding-bottom:26px; margin-bottom:26px; }
+  .logo { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .logo .mark { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; }
+  .logo .name { font-size:20px; font-weight:700; }
+  .logo .sub { font-size:12px; color:var(--muted); }
+  h1 { font-size:26px; margin:0 0 8px; }
+  .lead { color:#4b5260; font-size:15px; margin:0; }
+  .meta { color:var(--muted); font-size:12.5px; margin-top:10px; }
+  h2 { font-size:19px; margin:40px 0 14px; padding-top:6px; display:flex; align-items:center; gap:10px; }
+  h2 .num { width:28px; height:28px; border-radius:8px; background:#eef0ff; color:var(--brand); font-size:14px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; }
+  h3 { font-size:15.5px; margin:22px 0 8px; }
+  p { margin:8px 0; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:4px 0; }
+  code { background:#f3f4f6; border:1px solid #e6e8ec; border-radius:5px; padding:1px 6px; font-size:13px; font-family:Consolas,"Courier New",monospace; }
+  kbd { background:#fff; border:1px solid #d7dae0; border-bottom-width:2px; border-radius:6px; padding:1px 7px; font-size:12.5px; font-family:inherit; }
+  .steps { counter-reset:step; margin:12px 0; padding:0; list-style:none; }
+  .steps li { counter-increment:step; position:relative; padding:8px 0 8px 42px; }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:9px; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  figure { margin:16px 0 20px; padding:0; }
+  figure img { width:100%; display:block; border-radius:12px; border:1px solid var(--line); box-shadow:0 6px 20px rgba(16,24,40,.10); }
+  figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; text-align:center; }
+  .tip, .warn { border-radius:10px; padding:10px 14px; margin:12px 0; font-size:13.5px; }
+  .tip { background:#eef0ff; border:1px solid #dfe2ff; color:#3730a3; }
+  .warn { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:#f7f8fa; font-weight:600; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid2 figure { margin:0; }
+  .faq details { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:8px 0; background:#fff; }
+  .faq summary { cursor:pointer; font-weight:600; font-size:14px; }
+  .faq details p { margin:8px 0 2px; color:#4b5260; font-size:13.5px; }
+  .pill { display:inline-block; background:#eef0ff; color:var(--brand); border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  @media (max-width: 900px) { .layout { flex-direction:column; } nav.toc { width:auto; position:static; } main { padding:26px 20px 36px; } .grid2 { grid-template-columns:1fr; } }
+  @media print { body { background:#fff; } .layout { padding:0; max-width:none; } nav.toc { display:none; } main { border:0; box-shadow:none; padding:0; } figure img { box-shadow:none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <div class="t">目录</div>
+    <a href="#s0">0. 三步上手</a>
+    <a href="#s1">1. 这是什么</a>
+    <a href="#s2">2. 启动与图库</a>
+    <a href="#s3">3. 导入与任务队列</a>
+    <a href="#s4">4. 文件夹浏览器</a>
+    <a href="#s5">5. 看详情与放大原图</a>
+    <a href="#s6">6. 搜索照片</a>
+    <a href="#s7">7. 摄影师视角质量评估</a>
+    <a href="#s8">8. 识别纠错</a>
+    <a href="#s9">9. 删除照片</a>
+    <a href="#s10">10. 导出</a>
+    <a href="#s11">11. 设置与数据</a>
+    <a href="#s12">12. 快捷键 / FAQ</a>
+  </nav>
+
+  <main>
+    <header class="cover">
+      <div class="logo">
+        <div class="mark">M</div>
+        <div>
+          <div class="name">ShotSage</div>
+          <div class="sub">本地 AI 照片检索与质量评测 · Windows 桌面版</div>
+        </div>
+      </div>
+      <h1>操作手册</h1>
+      <p class="lead">一台电脑、双击就能用：本地照片自动生成中文描述与标签，按「摄影师视角」自动评判好片 / 废片，用一句大白话就能搜照片、放大看原图、导出清单。原照片只读，不上传、不联网。</p>
+      <div class="meta">适用版本：v0.6.0 ｜ 更新日期：2026-12-19 ｜ 适用系统：Windows 10 / 11（有 NVIDIA 显卡自动加速；无独显 / 核显自动用 CPU，识别质量不变）</div>
+      <p style="font-size:13px;color:#6b7280;margin-top:8px;">说明：以下截图拍摄于应用更名之前，界面侧栏仍显示旧名「拾光」；现版本界面文字已统一为 ShotSage，布局与功能完全一致。</p>
+    </header>
+
+    <!-- 0 -->
+    <h2 id="s0"><span class="num">0</span>三步上手</h2>
+    <ol class="steps">
+      <li>双击 <code>ShotSage.exe</code>，窗口立刻出现；等左下角从「视觉模型加载中…」变成绿点「模型就绪」（约 10–20 秒）。</li>
+      <li>点左侧「导入」→「浏览文件 / 文件夹…」选照片或文件夹 →「添加导入任务」；任务队列会逐张识别、打标签并自动做质量评估。</li>
+      <li>回到「图库」看卡片和质量徽标；点卡片看详情 / 放大原图；到「搜索」用中文描述找照片。</li>
+    </ol>
+    <div class="tip">💡 第一次用没有照片也没关系：先去导入，单张约 5–10 秒（含识别 + 质量评估），进度在任务队列里实时显示。</div>
+
+    <!-- 1 -->
+    <h2 id="s1"><span class="num">1</span>这是什么</h2>
+    <ul>
+      <li><b>自动看懂照片</b>：本地视觉模型（Qwen2.5-VL）给每张照片写中文场景、描述、物体与标签。</li>
+      <li><b>自动评判质量</b>：按「摄影师视角」给对焦、构图、景别、主体、曝光、光影色彩、审美打分，给出 S/A/B/C/D 等级与 <b>好片 / 一般 / 废片</b> 结论和理由。</li>
+      <li><b>RAW 与 EXIF</b>：支持 Sony ARW、Nikon NEF、Canon CR2/CR3、Fujifilm RAF、DNG 等相机 RAW 的识别、缩略图与高清预览；解析 RAW 原始数据判断高光/暗部可拉回空间、是否可修、拍得正不正。</li>
+      <li><b>用大白话搜照片</b>：输入「有一只手」「湖泊或河流」「航拍山谷城市」，按相似度排序并过滤不相关结果。</li>
+      <li><b>图库 / 查看原图 / 导出 / 删除</b>：网格浏览、全屏灯箱缩放看原图、JSON/CSV 导出（可选复制原文件）、从库中删除（默认不删原片）。</li>
+    </ul>
+
+    <!-- 2 -->
+    <h2 id="s2"><span class="num">2</span>启动与图库</h2>
+    <ol class="steps">
+      <li>双击 <code>ShotSage.exe</code>，窗口立刻出现（标题「ShotSage · 本地 AI 照片检索」），左下角显示模型加载状态。</li>
+      <li>约 10–20 秒后左下角变成 <span class="pill">● 模型就绪</span>，即可正常使用。</li>
+    </ol>
+    <table>
+      <tr><th>左下角状态</th><th>含义</th><th>你要做什么</th></tr>
+      <tr><td>🟡 视觉模型加载中… / 嵌入模型加载中…</td><td>模型正在启动</td><td>稍等几秒</td></tr>
+      <tr><td>🟢 模型就绪</td><td>一切正常</td><td>可搜索、导入、评估、导出</td></tr>
+      <tr><td>🔴 服务未响应</td><td>后端暂时失联</td><td>点顶部「重试连接」；不行就关闭重开</td></tr>
+    </table>
+    <div class="tip">💡 重复双击启动会自动复用已运行的窗口（不会重复加载模型）；模型子进程意外退出时看门狗约 5 秒内自动重启。</div>
+    <figure>
+      <img src="images/01-library.png" alt="图库首页">
+      <figcaption>图库首页（演示照片库）：顶部按拍摄年月的时间轴与排序/质量筛选；卡片右下角显示质量徽标（A 绿 / B 蓝）；左上角复选框用于多选导出 / 删除 / 专题评审</figcaption>
+    </figure>
+    <ul>
+      <li><b>左侧导航</b>：搜索 / 图库（数量）/ 导入（排队数）/ 设置。</li>
+      <li><b>顶部工具栏</b>：质量筛选下拉、全选、取消选择、删除所选、导出所选。</li>
+      <li><b>卡片</b>：缩略图（RAW 带 RAW 徽标）、场景标题、文件名、描述摘要、标签；<b>质量徽标</b>显示等级与分数。</li>
+    </ul>
+
+    <!-- 3 -->
+    <h2 id="s3"><span class="num">3</span>导入照片与任务队列</h2>
+    <ol class="steps">
+      <li>点左侧「导入」。</li>
+      <li>点「浏览文件 / 文件夹…」选择照片文件夹或单张图片（也可以直接粘贴路径），输入框会自动记住上次用的目录。</li>
+      <li>需要重复导入时保留勾选「跳过已入库的图片」；点「添加导入任务」。</li>
+      <li>任务卡实时显示：排队中 / 进行中 / 已完成 / 已取消 / 出错、进度条、当前文件和可展开日志；每张图完成后会附带 <code>质量 X分 X级 结论</code>。</li>
+      <li>可以<b>连续添加多个任务</b>，按先后顺序自动排队处理；排队/进行中可点「取消」，已结束任务可点「✕」移出列表。</li>
+    </ol>
+    <figure>
+      <img src="images/08-import-queue.png" alt="导入页与任务队列">
+      <figcaption>导入页：路径输入 + 任务队列（多任务排队、取消、移除、查看日志；示例为演示照片库的导入记录）</figcaption>
+    </figure>
+    <div class="warn">⚠️ 导入只读取源文件，<b>不会修改、移动或删除</b>原始照片（除非你在删除弹窗里主动勾选“同时删除原始照片文件”）。</div>
+
+    <!-- 4 -->
+    <h2 id="s4"><span class="num">4</span>文件夹浏览器（选文件夹 / 选单张 / RAW 缩略图）</h2>
+    <figure>
+      <img src="images/09-folder-browser.png" alt="文件夹浏览器">
+      <figcaption>文件夹浏览器：快捷方式与磁盘常驻顶部；下方是当前目录的图片缩略图网格（照片为程序生成的演示图片）</figcaption>
+    </figure>
+    <ul>
+      <li><b>常驻快捷方式</b>：桌面 / 下载 / 图片 / 文档 / 主目录，以及你用「★ 固定此目录」收藏的常用文件夹，随时一点直达。</li>
+      <li><b>常驻磁盘切换</b>：C:\、E:\ … 始终显示，即使在 C 盘里也能直接点 E:\ 切回去。</li>
+      <li><b>看目录里有什么图</b>：列出当前目录全部支持格式的图片缩略图（含 RAW 徽标）与图片数量；支持「上一级」、路径框回车跳转、Esc 关闭。</li>
+      <li><b>导入单张图片</b>：点选某张缩略图（底部显示“已选图片：xxx”，按钮变「选择此图片」）→ 确认即可只导入这一张。</li>
+      <li><b>导入整个文件夹</b>：不选单张直接点「选择此文件夹」→ 会递归导入该文件夹下全部图片。</li>
+      <li><b>固定目录</b>：在常用目录点「★ 固定此目录」加入快捷方式，下次打开还在；再点一次取消固定。</li>
+    </ul>
+
+    <!-- 5 -->
+    <h2 id="s5"><span class="num">5</span>看详情与放大原图</h2>
+    <ol class="steps">
+      <li>点击任意卡片，右侧滑出详情抽屉：大图预览、场景概括、完整描述、画面文字（如有）、物体/主体、检索标签、文件信息，以及下方的<b>摄影师视角质量报告</b>。</li>
+      <li>点「查看原图 / 放大」或直接点详情图片，进入全屏黑底<b>原图灯箱</b>（相机 RAW 会自动转成高清 JPEG 预览，首次约 2–5 秒）。</li>
+      <li>灯箱里：滚轮或「＋ / −」缩放（百分比实时显示），按住鼠标拖动平移，「适应窗口」「1:1 原大小」，双击切换适应/1:1，←/→ 切换上一张/下一张，<kbd>Esc</kbd> 只关灯箱。</li>
+      <li>详情里「在文件夹中显示」会在资源管理器定位原图；<kbd>Esc</kbd> 或点左侧空白关闭抽屉。</li>
+    </ol>
+    <figure>
+      <img src="images/06-lightbox-zoom.png" alt="原图灯箱缩放">
+      <figcaption>原图灯箱：滚轮缩放 / 拖动平移 / 1:1 / 适应窗口 / 上一张下一张</figcaption>
+    </figure>
+
+    <!-- 6 -->
+    <h2 id="s6"><span class="num">6</span>搜索照片</h2>
+    <p>点左侧「搜索」（或按 <kbd>Ctrl</kbd>+<kbd>K</kbd>），在顶部输入框用中文描述画面，按回车或点「搜索」。</p>
+    <figure>
+      <img src="images/07-search.png" alt="搜索结果">
+      <figcaption>搜索「山脉 湖面 风景」：返回相关照片，卡片右上角显示相似度，右下角显示质量徽标</figcaption>
+    </figure>
+    <ul>
+      <li><b>相似度</b>：卡片右上角 0–1 的数字，越高越相关；低于阈值的无关结果会被过滤。</li>
+      <li><b>示例词</b>：输入框下方有现成示例，点一下直接搜。</li>
+      <li><b>搜不到时</b>：会明确提示「没有找到相关照片」，不会硬塞无关结果；换更贴近照片内容的说法（场景/物体/颜色/动作）再试。</li>
+    </ul>
+
+    <!-- 7 -->
+    <h2 id="s7"><span class="num">7</span>摄影师视角 · 图片质量评估</h2>
+    <p>每张照片导入并完成内容识别后，系统会自动追加一次质量评估（约 4–6 秒/张）。评估维度参考成熟摄影评价体系，并由客观指标与 RAW 隐藏信息校正，防止模型“全给高分”。</p>
+
+    <h3>7.1 七个评判维度</h3>
+    <ul>
+      <li><b>对焦准确性</b>：准确 / 轻微虚焦 / 明显虚焦 / 跑焦（主体不在焦内），并用拉普拉斯清晰度客观校验；</li>
+      <li><b>构图是否端正与审美</b>：地平线/垂直线是否歪斜，三分法 / 引导线 / 居中 / 框架 / 对称 / 留白 / 杂乱；</li>
+      <li><b>景别是否丰富好看</b>：特写 / 近景 / 中景 / 全景 / 远景 / 航拍全景 / 微距是否合适；</li>
+      <li><b>主体是否明确</b>：主体突出、背景是否抢戏、有无视觉中心；</li>
+      <li><b>曝光</b>、<b>光影色彩</b>、<b>整体审美</b>。</li>
+    </ul>
+    <p>明显虚焦、无主体、严重过曝欠曝、明显歪斜会自动压低综合分（短板封顶），不会只看平均分。</p>
+
+    <h3>7.2 分级与松紧尺度</h3>
+    <table>
+      <tr><th>尺度</th><th>好片（S/A）</th><th>一般（B/C）</th><th>废片（D）</th></tr>
+      <tr><td>宽松</td><td>≥78 分</td><td>54–77 分</td><td>&lt;54 分</td></tr>
+      <tr><td>标准（默认）</td><td>≥82 分（S≥92、A≥82）</td><td>62–81 分（B≥72、C≥62）</td><td>&lt;62 分</td></tr>
+      <tr><td>严格</td><td>≥87 分（S≥95、A≥87）</td><td>68–86 分（B≥78、C≥68）</td><td>&lt;68 分</td></tr>
+    </table>
+    <p>输出等级（S/A/B/C/D）+ 结论（好片 / 一般 / 废片）+ 一句话总评 + 优点/缺点 + 分级理由（明确写出所用尺度与阈值）+ 后期/重拍建议。</p>
+
+    <h3>7.3 详情里的质量报告</h3>
+    <div class="grid2">
+      <figure>
+        <img src="images/03-detail-quality.png" alt="详情质量报告">
+        <figcaption>详情抽屉：摄影师视角质量评估（示例为 79 分 B 级 一般），7 维评分、客观校正与后期建议</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04-detail-preset.png" alt="专题评审报告">
+        <figcaption>详情抽屉中的「AI 专题评审记录」：在通用质量评估之上并列展示摄影门类专题的维度/权重/理由与建议</figcaption>
+      </figure>
+    </div>
+
+    <h3>7.4 RAW 隐藏信息与“可修”判断</h3>
+    <p>相机 RAW 会读取原始线性数据与 EXIF 拍摄参数，判断这张拍得正不正、好不好、还有多少后期空间：</p>
+    <ul>
+      <li><b>拍摄参数</b>：相机、镜头、快门、光圈、ISO、焦距、曝光补偿（JPG 也会读 EXIF）；</li>
+      <li><b>RAW 原始数据</b>：分辨率、位深、估算动态范围档数；</li>
+      <li><b>高光裁切 / 暗部死黑</b>：完全溢出/死黑的像素百分比；</li>
+      <li><b>高光可恢复区 / 暗部可提亮区</b>：还有数据的可拉回空间；</li>
+      <li><b>曝光判断</b>：曝光基本正常 / 偏暗但可提亮拉回 / 偏亮但高光可拉回 / 严重过曝欠曝不可修；</li>
+      <li><b>是否可修</b>：✓ 可修（有后期空间）或 ✕ 不可修/后期空间有限；<b>高光可拉回 / 暗部可提亮</b>；<b>拍得正不正</b>。</li>
+    </ul>
+    <div class="tip">💡 RAW 的轻微高光/暗部问题会从宽计分并注明“可拉回”；普通 JPG 已经过机内压缩，过曝/死黑会收严，提示“提亮会放大噪点”。</div>
+
+    <h3>7.5 质量徽标与筛选</h3>
+    <div class="grid2">
+      <figure>
+        <img src="images/01-library.png" alt="图库质量徽标">
+        <figcaption>卡片右下角质量徽标（A 绿 / B 蓝，对应好片、一般）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02-library-filter.png" alt="按质量筛选">
+        <figcaption>顶部下拉选「一般」：只留下该质量结论的照片（演示库 4 张）</figcaption>
+      </figure>
+    </div>
+
+    <!-- 8 -->
+    <h2 id="s8"><span class="num">8</span>识别纠错：编辑描述 / 重新识别</h2>
+    <p>如果某张图的内容识别不对（或质量分数想按新标准重算），在详情抽屉里操作：</p>
+    <ul>
+      <li><b>编辑描述</b>：手动修改场景概括、完整描述、画面文字、物体、检索标签 → 保存后立即重算检索向量，搜索马上按新内容生效；</li>
+      <li><b>重新识别</b>：用当前模型与提示词 v3 重新识别这张图（识别后自动重评质量）；</li>
+      <li><b>重新评估质量</b>：只重跑摄影师视角质量评估（例如切换松紧尺度后）。</li>
+    </ul>
+    <figure style="max-width:640px;margin-left:auto;margin-right:auto">
+      <img src="images/05-edit-form.png" alt="编辑描述表单">
+      <figcaption>详情抽屉内直接编辑识别结果</figcaption>
+    </figure>
+
+    <!-- 9 -->
+    <h2 id="s9"><span class="num">9</span>删除照片</h2>
+    <p>图库勾选照片后点顶部「删除所选」，或在详情抽屉里点「从库中移除」。</p>
+    <figure style="max-width:680px;margin-left:auto;margin-right:auto">
+      <img src="images/12-delete-modal.png" alt="删除确认弹窗">
+      <figcaption>删除确认弹窗：默认只从图库移除索引和缩略图缓存，不碰原始照片文件</figcaption>
+    </figure>
+    <ul>
+      <li><b>默认行为</b>：只移除该图的向量索引、质量记录与缩略图/预览缓存，<b>原始照片仍然保留在原目录</b>，之后可以重新导入；</li>
+      <li><b>同时删除原片</b>：只有主动勾选「同时删除磁盘上的原始照片文件（不可恢复！）」才会真的删源文件，勾选后会出现红色警告，请谨慎使用。</li>
+    </ul>
+
+    <!-- 10 -->
+    <h2 id="s10"><span class="num">10</span>导出清单 / 副本</h2>
+    <ol class="steps">
+      <li>在图库勾选要导出的照片（或点「全选」），点顶部「导出所选」；也可以在详情里点「导出此项」。</li>
+      <li>选择格式：JSON + CSV / 仅 JSON / 仅 CSV；可勾选「包含完整描述文本」和「同时复制原文件副本」。</li>
+      <li>选择导出目录（会自动记住上次使用的目录），点「开始导出」。</li>
+      <li>成功后会显示绿色提示与导出目录，并可点「打开导出目录」。</li>
+    </ol>
+    <figure style="max-width:680px;margin-left:auto;margin-right:auto">
+      <img src="images/11-export-modal.png" alt="导出弹窗">
+      <figcaption>导出弹窗：格式、目录、是否包含完整描述 / 复制原文件</figcaption>
+    </figure>
+    <p>每次导出在新子文件夹 <code>media-search-export-时间戳\</code> 中生成 <code>manifest.json</code> / <code>manifest.csv</code>（勾选复制时还有 <code>files\</code>）；原文件始终不动。</p>
+
+    <!-- 11 -->
+    <h2 id="s11"><span class="num">11</span>设置与数据位置</h2>
+    <figure>
+      <img src="images/10-settings.png" alt="设置页">
+      <figcaption>设置页「模型与性能」：显卡/处理器/内存、当前档位与说明、实时显存、运行模式、模型清单</figcaption>
+    </figure>
+    <p><b>模型与性能</b>（v0.5 新增）：显示本机显卡、处理器 / 内存、当前运行档位与说明、实时显存占用；列出当前使用与预留的模型（名称、量化精度、磁盘占用、显存 / 内存需求、用途）；可选择运行模式「自动（推荐）」或「仅用 CPU（省显存 / 兼容核显）」，保存后下次启动生效。低配电脑不会换小模型、不降提示词与分辨率，只会自动少用显存或改用 CPU，用时间换同样的识别质量。</p>
+    <figure>
+      <img src="images/13-models-list.png" alt="模型清单与质量优先说明">
+      <figcaption>模型清单下半部分与「质量优先」说明（faster-whisper / InsightFace 为预留未启用模型，不在公开发布包中）</figcaption>
+    </figure>
+    <p>「设置 → 摄影师视角 · 质量评估」里可以：</p>
+    <ul>
+      <li>切换<b>评判松紧尺度</b>：宽松 / 标准 / 严格（只影响之后的评估；想重算旧结果点「全部重新评估」）；</li>
+      <li>查看<b>质量提示词版本</b>、<b>已评测 / 全部</b>数量、<b>结论分布</b>（好片 / 一般 / 废片及 S/A/B/C/D 计数）；</li>
+      <li>点<b>评估全部未评测图片</b>：给以前导入的旧图补做质量评估（进入导入页任务队列显示进度）；</li>
+      <li>点<b>全部重新评估</b>：按当前松紧尺度把所有图重新评一遍。</li>
+    </ul>
+    <p><b>支持格式</b>：位图 JPG / JPEG / PNG / WEBP / BMP；相机 RAW：Sony ARW/SRF/SR2、Nikon NEF/NRW、Canon CR2/CR3/CRW、Fujifilm RAF，以及 DNG / ORF / RW2 / PEF / SRW / 3FR / ERF / KDC / MEF / MOS / MRW / IIQ / RWL。</p>
+    <p>所有应用数据都在应用目录的 <code>data\</code> 下：</p>
+    <table>
+      <tr><th>位置</th><th>内容</th></tr>
+      <tr><td><code>data\lancedb\</code></td><td>向量索引（搜索用）</td></tr>
+      <tr><td><code>data\app.db</code></td><td>设置、任务历史、图片质量评估结果</td></tr>
+      <tr><td><code>data\thumbs\</code> / <code>data\previews\</code></td><td>缩略图缓存 / RAW 高清预览缓存</td></tr>
+      <tr><td><code>data\exports\</code></td><td>默认导出目录</td></tr>
+      <tr><td><code>models\</code> / <code>runtime\llama\</code></td><td>内置模型与推理程序（勿删）</td></tr>
+    </table>
+    <div class="tip">💡 想清空重建：退出应用后删除 <code>data\</code> 文件夹再启动即可（只影响索引/设置，<b>不会动原始照片</b>）。</div>
+
+    <!-- 12 -->
+    <h2 id="s12"><span class="num">12</span>快捷键、FAQ 与注意事项</h2>
+    <h3>12.1 快捷键</h3>
+    <table>
+      <tr><th>按键</th><th>作用</th></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>跳到「搜索」并聚焦输入框</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>搜索框内开始搜索 / 路径框跳转</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>依次关闭：文件夹浏览器 → 导出弹窗 → 删除弹窗 → 灯箱 → 详情抽屉</td></tr>
+      <tr><td>灯箱内 <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd> / <kbd>1</kbd></td><td>放大 / 缩小 / 适应窗口 / 1:1 原大小</td></tr>
+      <tr><td>灯箱内 <kbd>←</kbd> / <kbd>→</kbd></td><td>上一张 / 下一张</td></tr>
+    </table>
+
+    <h3>12.2 常见问题</h3>
+    <div class="faq">
+      <details open>
+        <summary>Q1：双击 ShotSage.exe 没反应 / 窗口出来慢？</summary>
+        <p>正常 5–10 秒内窗口出现（此时左下角提示「视觉模型加载中…」）。超过 30 秒仍无窗口时查看 <code>logs\launcher.log</code>，确认未被杀毒软件拦截、显卡驱动正常。</p>
+      </details>
+      <details>
+        <summary>Q2：一直显示「视觉模型加载中…」，搜索/导入提示模型未就绪？</summary>
+        <p>首次启动加载 Qwen2.5-VL 与 EmbeddingGemma 约 10–20 秒；等左下角变绿「模型就绪」。超过 1 分钟仍加载中，重开应用并查看 <code>logs\launcher.log</code>。</p>
+      </details>
+      <details>
+        <summary>Q3：质量评估为什么有的图 87 分有的 58 分？会随便给分吗？</summary>
+        <p>不会。每个维度按锚点评分并受客观指标校正（清晰度拉普拉斯方差、过曝/死黑比例、RAW 原始数据）；明显虚焦、无主体、严重曝光或明显歪斜会直接封顶压低综合分。默认「标准」尺度：好片≥82、废片&lt;62。</p>
+      </details>
+      <details>
+        <summary>Q4：以前导入的旧图怎么没有质量徽标？</summary>
+        <p>升级到 v0.4 后旧图不会自动重跑。到「设置 → 摄影师视角 · 质量评估」点「评估全部未评测图片」，任务会加入导入页队列逐张补评（约 4–6 秒/张）。</p>
+      </details>
+      <details>
+        <summary>Q5：切了松紧尺度，旧结果没变？</summary>
+        <p>切换尺度只影响之后的评估与「重新评估质量」；想全部按新尺度重算，点设置页「全部重新评估」。</p>
+      </details>
+      <details>
+        <summary>Q6：RAW 能看原图吗？为什么首开要等几秒？</summary>
+        <p>能。RAW 会在首次「查看原图」时用 libraw 解码转成高清 JPEG（最长边 4096）并缓存到 <code>data\previews\</code>，首次约 2–5 秒，之后秒开。</p>
+      </details>
+      <details>
+        <summary>Q7：导入会改我的原始照片吗？</summary>
+        <p>不会。导入只读原文件；所有索引、描述、质量结果、缩略图都在应用自己的 <code>data\</code> 里。删除默认也只移索引不删原片。</p>
+      </details>
+      <details>
+        <summary>Q8：能把整个文件夹拷到别的电脑吗？</summary>
+        <p>可以，但必须整个 <code>ShotSage\</code> 文件夹一起移动（models/runtime/_internal 不能拆开）。目标电脑不需要独立显卡：有 NVIDIA 显卡自动加速，核显 / 无独显自动用 CPU（质量不变、速度变慢）；需要 WebView2 运行时。</p>
+      </details>
+      <details>
+        <summary>Q9：怎么彻底清空图库重新导入？</summary>
+        <p>退出应用，删除应用目录里的 <code>data\</code> 文件夹，再启动重新导入即可（原始照片不受影响）。</p>
+      </details>
+    </div>
+
+    <h3>12.3 注意事项</h3>
+    <ul>
+      <li>原照片默认只读；应用的删除/写入只发生在自己的 <code>data\</code> 和应用目录内；勾选「同时删除原始照片文件」时才会删源文件且不可恢复。</li>
+      <li>请勿修改或删除 <code>models\</code>、<code>runtime\llama\</code>、<code>_internal\</code> 里的文件；<code>data\lancedb\</code> 不要手动改。</li>
+      <li>本软件不收集、不上传任何照片或信息，识别与评估全部在本机完成。</li>
+    </ul>
+
+
+    <!-- 13 -->
+    <h2 id="s13"><span class="num">13</span>大图库浏览与 AI 专题评审（v0.6）</h2>
+
+    <div class="tip">💡 <b>首次使用（无模型包）</b>：启动后若提示「模型未准备」，会弹出「首次使用 · 准备本地模型」向导——选 ModelScope / hf-mirror / HuggingFace / 本地文件夹 / 自定义镜像 → 勾选同意许可 → 一键下载或导入（断点续传 + SHA256 校验），完成后自动启动识别服务。也可随时从设置页「模型与性能 → 模型文件管理与下载…」打开。完整模型包已自带模型，无需此步。</div>
+    <figure>
+      <img src="images/18-setup-wizard.png" alt="首次使用 · 模型准备向导">
+      <figcaption>首次使用（无模型包）：自动弹出模型准备向导——显示模型与运行时状态、选择获取方式（ModelScope / hf-mirror / HuggingFace / 本地文件夹 / 自定义镜像）并同意模型许可</figcaption>
+    </figure>
+    <figure>
+      <img src="images/19-setup-progress.png" alt="模型准备进度">
+      <figcaption>本地导入 / 下载进度：逐文件显示当前文件、已处理字节与日志；完成后自动校验 SHA256 并启动模型服务（向导自动关闭）</figcaption>
+    </figure>
+
+    <h3>13.1 相册式图库（面向成千上万张照片）</h3>
+    <figure>
+      <img src="images/14-library-timeline.png" alt="图库时间轴与分页">
+      <figcaption>图库 v0.6 时间轴：点击「2026年11月」只显示该月 4 张，按月份分组；每页 36 张向下滚动自动加载</figcaption>
+    </figure>
+    <ul>
+      <li><b>分页无限滚动</b>：图库每页加载 36 张，向下滚动到底部自动加载下一页；顶部显示「已加载 36 / 共示例张数」，全部加载完显示总数。只渲染看过的卡片，照片再多也不卡。</li>
+      <li><b>时间轴（按年月）</b>：图库顶部时间轴 chips 按拍摄年月统计数量（例如「2026年12月 36」「2026年11月 10」），点一下只看那个月；按拍摄时间排序时，卡片按「YYYY年M月」分组并显示月份标题。拍摄时间优先读照片 EXIF（相机/手机记录的时间），没有 EXIF 时用文件修改时间。</li>
+      <li><b>排序</b>：右上角「排序方式」支持 拍摄时间 新→旧 / 旧→新、最近入库、质量分 高→低、文件名 A→Z。</li>
+      <li><b>筛选与选择</b>：质量筛选（全部/好片/一般/废片/未评测）与年月筛选可叠加；勾选状态跨页保持；点「全选」会选中当前筛选条件下的全部照片（包括还没滚动加载到的）；「取消选择」一键清空。</li>
+      <li><b>性能与数据</b>：应用不保存、不移动原图，只在本机缓存小尺寸缩略图（图库卡片 320px）；照片的元数据、拍摄时间、质量分存在 SQLite 索引里，搜索用的 AI 语义向量在 LanceDB，关键词在 FTS5 倒排索引里。1 万张规模下分页/时间轴/关键词都是毫秒级。</li>
+    </ul>
+
+    <h3>13.2 AI 专题评审（手动触发，不随导入自动运行）</h3>
+    <figure>
+      <img src="images/15-preset-modal.png" alt="AI 专题评审弹窗">
+      <figcaption>AI 专题评审弹窗：8 个摄影门类预设 + 自定义标准，选中后显示该门类的 6 个维度、权重与评分提示</figcaption>
+    </figure>
+    <ol class="steps">
+      <li>在「图库」勾选想细挑的照片（可跨月/跨页勾选，或先筛选再「全选」）。</li>
+      <li>点图库顶部 <b>🎯 专题评审 (N)</b>（或在照片详情里点「🎯 专题评审此项」）。</li>
+      <li>在弹窗里选择标准：<b>8 个摄影门类预设</b>之一，或 <b>自定义标准</b>（用自然语言写你的筛选要求，可以写权重，如「构图 50%、光线 30%、画质 20%」）。选预设时下方会显示各维度与权重，选自定义时可点示例快速填入。</li>
+      <li>点「开始专题评审」。后台任务队列按集合逐张评审（约 5–12 秒/张），自动跳到「专题评审」页显示进度；可随时取消。</li>
+      <li>评审完成后，结果卡片按专题分从高到低排列（<b>≥80 推荐 / 60–79 可选 / &lt;60 淘汰</b>），点卡片可在详情抽屉看到完整评审报告：各维度分数/权重/理由、优点、不足、适合用途、建议；且原有「摄影师视角 · 质量评估」仍保留，两者互不覆盖。</li>
+      <li>「专题评审」页可管理历次评审：左侧会话列表切换、删除（只删评审记录，不动照片与原始质量结果）、「重新运行」按同样标准再评一次。</li>
+    </ol>
+    <table>
+      <tr><th>预设门类</th><th>主要关注维度（权重合计 100%）</th></tr>    <figure>
+      <img src="images/16-preset-results.png" alt="专题评审结果">
+      <figcaption>专题评审页：左侧历次评审会话与进度/状态，右侧结果按专题分降序，卡片带「xx分 · 推荐/可选/淘汰」徽标</figcaption>
+    </figure>
+    <figure>
+      <img src="images/17-preset-drawer.png" alt="详情抽屉专题评审报告">
+      <figcaption>详情抽屉：在原有「摄影师视角 · 质量评估」之上并列展示「AI 专题评审记录」——维度分/权重/理由、优点、不足、适合用途与建议</figcaption>
+    </figure>
+
+      <tr><td>🧑 人像摄影</td><td>眼部对焦与眼神光 22 / 表情与情绪瞬间 22 / 面部光线与肤色肤质 20 / 姿态线条与构图裁切 18 / 背景与环境关系 10 / 影调与后期质感 8</td></tr>
+      <tr><td>💍 婚纱 / 婚礼</td><td>情绪瞬间与抓拍时机 26 / 新人状态与造型 20 / 画面叙事与构图 20 / 光线与氛围 18 / 环境与细节呈现 10 / 整体影调与质感 6</td></tr>
+      <tr><td>🏞️ 风光摄影</td><td>光线与拍摄时机 24 / 前景中景远景层次 22 / 构图与地平线 20 / 视觉主体与焦点 14 / 色彩影调与氛围 12 / 技术质量与画面洁净 8</td></tr>
+      <tr><td>🏙️ 建筑 / 城市</td><td>水平垂直与透视控制 24 / 线条几何与构图秩序 22 / 光影与材质表现 20 / 主体完整与焦点 16 / 环境干扰与色彩 12 / 后期与整体质感 6</td></tr>
+      <tr><td>🦅 动物 / 鸟类</td><td>眼部合焦与眼神光 26 / 姿态与瞬间抓拍 22 / 主体占比与完整性 18 / 背景干净与分离度 16 / 细节与光线 12 / 技术质量 6</td></tr>
+      <tr><td>🌿 植物 / 花卉</td><td>焦点与微距细节 26 / 背景虚化与干净度 22 / 光线与通透感 18 / 构图与留白 16 / 色彩搭配 12 / 整体完成度 6</td></tr>
+      <tr><td>🍜 美食摄影</td><td>食欲感与色泽质感 26 / 光线与明暗层次 20 / 摆盘与拍摄角度 20 / 构图与场景搭配 16 / 色彩与背景 12 / 清晰度与完成度 6</td></tr>
+      <tr><td>📷 街头 / 纪实</td><td>决定性瞬间 26 / 故事感与情绪 22 / 构图与前后景层次 20 / 光线与氛围 16 / 色彩或黑白影调 10 / 技术完成度 6</td></tr>
+      <tr><td>✨ 自定义标准</td><td>模型把你的自然语言标准拆成 3–5 个维度：写了百分比/权重就按你的比例，没写自动分配并归一；你的标准优先于通用摄影规则</td></tr>
+    </table>
+
+    <div class="tip">💡 自定义标准写得更具体，结果越贴你的需求。例如：「我用 85mm 拍人像，50% 看眼睛是否合焦并有眼神光，30% 看表情自然度，20% 看背景是否干净；闭眼、糊片直接淘汰」。</div>
+
+    <h3>13.3 常见问题</h3>
+    <div class="faq">
+      <details open>
+        <summary>Q1：为什么导入时不做专题评审？</summary>
+        <p>专题评审要逐张按你的门类/自定义标准细评，耗时比通用质量评估更长；如果导入时自动跑会让导入很久。所以只在你在图库手动勾选并点「开始专题评审」后运行，导入时仍自动生成通用「摄影师视角」质量评估。</p>
+      </details>
+      <details>
+        <summary>Q2：专题评审会改掉原来的质量分吗？</summary>
+        <p>不会。专题评审结果单独保存（会话列表里可查），详情抽屉中「摄影师视角 · 质量评估」与「AI 专题评审记录」并列显示；删除评审记录也不影响照片和原质量评估。</p>
+      </details>
+      <details>
+        <summary>Q3：图库照片很多时为什么是滚到底自动加载而不是一次全显示？</summary>
+        <p>一次把上万张缩略图和卡片放进页面会明显卡顿、占内存。现在每页 36 张 + 时间轴/排序/筛选都走索引，已加载过的缩略图有缓存，滚动加载更流畅；想看某个月直接点时间轴对应月份。</p>
+      </details>
+      <details>
+        <summary>Q4：照片没有 EXIF 拍摄时间怎么排序？</summary>
+        <p>没有 EXIF 时自动回退使用文件修改时间；详情抽屉「文件信息」里会标注拍摄时间来源是 EXIF 还是文件时间。</p>
+      </details>
+    </div>
+
+    <footer>
+      ShotSage 操作手册 · v0.6.0 · 2026-12-19 · 配图为应用实际界面截图，示例照片为程序合成的演示图片；图中目录路径与硬件型号为演示环境示例，不含个人身份信息（<code>docs\manual\images\</code>，共 19 张）
+    </footer>
+  </main>
+</div>
+</body>
+</html>

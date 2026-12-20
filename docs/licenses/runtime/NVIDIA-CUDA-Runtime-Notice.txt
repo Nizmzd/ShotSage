@@ -1,0 +1,17 @@
+NVIDIA CUDA Runtime Redistributables — Notice
+
+This package bundles CUDA runtime libraries supplied with the llama.cpp Windows
+CUDA build: cudart64_13.dll, cublas64_13.dll, cublasLt64_13.dll (and any related
+CUDA redistributable DLLs in runtime\llama\).
+
+These NVIDIA libraries are licensed under the NVIDIA CUDA Toolkit End User License
+Agreement (EULA) and the NVIDIA cuBLAS / cuDART license terms, NOT under the MIT
+license of this application.
+- CUDA EULA: https://docs.nvidia.com/cuda/eula/index.html
+- CUDA Toolkit licenses: https://docs.nvidia.com/cuda/eula/
+- cuBLAS: https://docs.nvidia.com/cuda/cublas/
+- cuDART: https://docs.nvidia.com/cuda/cudart/
+
+They are redistributed for use with this application on systems with compatible
+NVIDIA hardware/drivers. You may also replace runtime\llama with your own llama.cpp
+Windows CPU/Vulkan build; see docs/MODELS.md.

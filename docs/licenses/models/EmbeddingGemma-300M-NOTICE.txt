@@ -1,0 +1,19 @@
+EmbeddingGemma-300M — Model License Notice
+
+- Base model: google/embeddinggemma-300m (Google)
+  Model card: https://huggingface.co/google/embeddinggemma-300m
+- GGUF conversion used by default:
+  repo: https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF
+  file: embeddinggemma-300M-Q8_0.gguf
+    size: 333590944
+    sha256: b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63
+- License: Gemma Terms of Use (NOT an OSI-approved open-source license)
+  - Terms: https://ai.google.dev/gemma/terms
+  - Prohibited Use Policy: https://ai.google.dev/gemma/prohibited_use_policy
+- By downloading or using this model you agree to be bound by the Gemma Terms of
+  Use and the Prohibited Use Policy. ShotSage's first-run wizard and
+  scripts/download_models.py require explicit consent before downloading.
+- Model weights are NOT included in the source repository; they are downloaded by
+  the user or distributed separately on HuggingFace / ModelScope under those terms.
+
+The MIT license of ShotSage does not apply to these weights.

@@ -1,0 +1,8 @@
+Microsoft Visual C++ Runtime — Notice
+
+The PyInstaller-built application bundle includes Microsoft Visual C++ runtime
+DLLs (MSVCP140.dll, VCRUNTIME140.dll, VCRUNTIME140_1.dll) redistributed under the
+Microsoft Visual Studio redistributable license terms.
+- Redistributable license: https://visualstudio.microsoft.com/license-terms/
+These files are runtime dependencies of Python/llama.cpp/third-party wheels and are
+not covered by this project's MIT license.

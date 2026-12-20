@@ -1,0 +1,6 @@
+faster-whisper-medium — NOT INCLUDED in public packages
+
+The faster-whisper runtime/model is reserved for a future video-transcription feature and is
+not enabled in v0.6.0. It is not bundled in the source repository or the no-models release
+package. For reference: faster-whisper code is MIT; Whisper model weights follow OpenAI's
+released MIT terms (verify on the model card before redistribution).

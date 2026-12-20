@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShotSage · 本地 AI 照片检索</title>
+  <link rel="icon" type="image/png" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo-img" src="/static/icon-192.png" alt="ShotSage">
+        <div>
+          <div class="brand-name">ShotSage</div>
+          <div class="brand-sub">本地 AI 照片检索</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item" data-view="search" title="Ctrl+K">
+          <span class="ico">🔍</span><span>搜索</span>
+        </button>
+        <button class="nav-item active" data-view="library">
+          <span class="ico">🖼️</span><span>图库</span>
+          <span class="nav-badge" id="navCount">0</span>
+        </button>
+        <button class="nav-item" data-view="import">
+          <span class="ico">⬆️</span><span>导入</span>
+          <span class="nav-badge" id="navTasks" style="display:none"></span>
+        </button>
+        <button class="nav-item" data-view="preset">
+          <span class="ico">🎯</span><span>专题评审</span>
+          <span class="nav-badge" id="navPresetBadge" style="display:none"></span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="ico">⚙️</span><span>设置</span>
+        </button>
+      </nav>
+      <div class="side-status" id="sideStatus">
+        <div class="dot" id="modelDot"></div>
+        <div class="side-status-text">
+          <div id="modelStatusText">连接中…</div>
+          <div class="muted small" id="verText">v0.6.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="conn-banner" id="connBanner">
+        <span>⚠️ 无法连接本地服务，可能正在重启或已被关闭</span>
+        <button class="btn sm primary" id="retryConnBtn">重试连接</button>
+      </div>
+
+      <!-- 搜索视图 -->
+      <section class="view" id="view-search">
+        <header class="topbar">
+          <div class="searchbox">
+            <span class="search-ico">🔍</span>
+            <input id="searchInput" type="text" placeholder="用自然语言描述你想找的照片，例如：航拍山谷城市 / 有一只手 / 湖泊河流" autocomplete="off">
+            <span class="kbd-hint">Enter</span>
+            <button class="btn primary" id="searchBtn">搜索</button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="chips" id="exampleChips">
+            <span class="chip-label">试试：</span>
+            <button class="chip" data-q="航拍山谷城市">航拍山谷城市</button>
+            <button class="chip" data-q="有一只手在画面里">有一只手</button>
+            <button class="chip" data-q="湖泊或河流">湖泊或河流</button>
+            <button class="chip" data-q="城市建筑群">城市建筑群</button>
+          </div>
+          <div id="searchMeta" class="meta-line"></div>
+          <div class="grid" id="searchGrid"></div>
+          <div class="empty" id="searchEmpty">
+            <div class="empty-ico">✨</div>
+            <div class="empty-title">输入一句话，找到对应的照片</div>
+            <div class="empty-sub">支持按场景、对象、人物动作、画面文字搜索；没有照片时先到「导入」里添加照片或文件夹。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 图库视图 -->
+      <section class="view active" id="view-library">
+        <header class="topbar">
+          <div class="page-title">图库 <span class="pill" id="libCount">0 张</span></div>
+          <div class="toolbar lib-toolbar">
+            <select id="sortSelect" class="filter-select" title="排序方式">
+              <option value="taken_desc">拍摄时间 新→旧</option>
+              <option value="taken_asc">拍摄时间 旧→新</option>
+              <option value="indexed_desc">最近入库</option>
+              <option value="quality_desc">质量分 高→低</option>
+              <option value="name_asc">文件名 A→Z</option>
+            </select>
+            <select id="qualityFilter" class="filter-select" title="按质量结论筛选">
+              <option value="all">全部质量</option>
+              <option value="好片">好片</option>
+              <option value="一般">一般</option>
+              <option value="废片">废片</option>
+              <option value="none">未评测</option>
+            </select>
+            <button class="btn ghost" id="selectAllBtn" title="选中当前筛选条件下的全部照片（含未滚动到的）">全选</button>
+            <button class="btn ghost" id="clearSelBtn">取消选择</button>
+            <button class="btn ghost" id="presetEvalBtn" disabled title="对勾选的照片手动运行专题评审">🎯 专题评审</button>
+            <button class="btn ghost danger" id="deleteSelBtn" disabled>删除所选</button>
+            <button class="btn primary" id="exportSelBtn" disabled>导出所选</button>
+          </div>
+        </header>
+        <div class="content" id="libContent">
+          <div class="lib-timeline" id="libTimeline"></div>
+          <div id="libGrid" class="lib-grid-wrap"></div>
+          <div class="lib-sentinel" id="libSentinel" style="display:none"><span class="lib-spinner"></span><span id="libSentinelText">正在加载更多…</span></div>
+          <div class="empty" id="libEmpty">
+            <div class="empty-ico">🖼️</div>
+            <div class="empty-title">图库还是空的</div>
+            <div class="empty-sub">去「导入」选择本机照片或文件夹（支持 JPG/PNG 和 Sony/Nikon/Canon/Fujifilm 等相机 RAW），模型会逐张生成描述与标签。</div>
+            <button class="btn primary" id="goImportBtn" style="margin-top:14px">去导入照片</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 专题评审视图 -->
+      <section class="view" id="view-preset">
+        <header class="topbar">
+          <div class="page-title">AI 专题评审 <span class="pill" id="presetCount">0 次</span></div>
+          <div class="toolbar">
+            <button class="btn ghost" id="presetRefreshBtn">刷新</button>
+            <button class="btn primary" id="presetGoSelectBtn">去图库选照片</button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="preset-hint-box">
+            <b>怎么用：</b>在「图库」勾选一批想细挑的照片 → 点顶部「🎯 专题评审」→ 选一个摄影门类预设（人像 / 婚纱婚礼 / 风光 / 建筑城市 / 动物鸟类 / 植物花卉 / 美食 / 街头纪实），或用自然语言写自己的筛选标准（可带权重）→ 手动点开始。评估只在后台队列里评分，不会在导入时自动运行，也不改原图；结果按专题分从高到低排（≥80 推荐 / 60–79 可选 / &lt;60 淘汰），点击卡片可看详细评审报告。
+          </div>
+          <div class="preset-layout">
+            <aside class="preset-sessions" id="presetSessions"></aside>
+            <div class="preset-detail" id="presetDetail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 导入视图 -->
+      <section class="view" id="view-import">
+        <header class="topbar">
+          <div class="page-title">导入照片</div>
+        </header>
+        <div class="content narrow">
+          <div class="panel">
+            <div class="field">
+              <label>照片文件夹 或 单张图片（本地路径）</label>
+              <div class="row">
+                <input id="importDir" type="text" placeholder="点击右侧按钮浏览选择文件夹或单张图片，也可直接粘贴路径">
+                <button class="btn ghost" id="pickFolderBtn">浏览文件 / 文件夹…</button>
+              </div>
+              <div class="hint">只读取原文件，不会修改或删除源目录里的任何内容。支持相机 RAW：Sony ARW / Nikon NEF / Canon CR2、CR3 / Fujifilm RAF / DNG 等；选择文件夹会递归导入其中的全部图片。导入识别完成后会自动对每张图做「摄影师视角」质量评估（对焦/构图/景别/主体/曝光 + RAW 隐藏信息），并可判定好片/废片。</div>
+            </div>
+            <div class="field inline">
+              <label class="check"><input type="checkbox" id="skipExisting" checked> 跳过已入库的图片</label>
+            </div>
+            <div class="row end">
+              <button class="btn primary" id="startImportBtn">添加导入任务</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">导入任务队列 <span class="pill" id="taskCount">0</span></div>
+            <div class="hint muted small" style="margin-bottom:8px">可以连续添加多个文件夹/图片任务，按先后顺序排队识别；排队/进行中可「取消」，已结束的任务可点「×」移出列表。</div>
+            <div id="taskList" class="task-list"><div class="muted small">暂无任务</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设置视图 -->
+      <section class="view" id="view-settings">
+        <header class="topbar">
+          <div class="page-title">设置与状态</div>
+          <div class="toolbar"><button class="btn ghost" id="refreshStatusBtn">刷新状态</button></div>
+        </header>
+        <div class="content narrow">
+          <div class="panel">
+            <div class="panel-title">运行状态</div>
+            <div class="kv"><span>视觉模型（Qwen2.5-VL）</span><b id="stVl">-</b></div>
+            <div class="kv"><span>嵌入模型（EmbeddingGemma）</span><b id="stEmb">-</b></div>
+            <div class="kv"><span>已入库图片</span><b id="stAssets">-</b></div>
+            <div class="kv"><span>提示词版本</span><b id="stPrompt">-</b></div>
+            <div class="kv"><span>应用版本</span><b id="stVer">-</b></div>
+          </div>
+          <div class="panel" id="panelSystem">
+            <div class="panel-title">模型与性能 <span class="pill" id="sysProfilePill">检测中…</span></div>
+            <div class="kv"><span>本机显卡</span><b id="sysGpu">-</b></div>
+            <div class="kv"><span>处理器 / 内存</span><b id="sysCpu">-</b></div>
+            <div class="kv"><span>当前运行档位</span><b id="sysProfile">-</b></div>
+            <div class="kv"><span>档位说明</span><span class="sys-reason" id="sysProfileReason">-</span></div>
+            <div class="kv"><span>显存占用（实时）</span><b id="sysVram">-</b></div>
+            <div class="kv"><span>运行模式</span>
+              <select id="computeMode" class="filter-select" title="切换后重启应用生效">
+                <option value="auto">自动（推荐）</option>
+                <option value="cpu">仅用 CPU（省显存 / 兼容核显）</option>
+              </select>
+            </div>
+            <div class="hint compute-hint" id="computeModeHint">
+              自动模式：有 NVIDIA 显卡且显存够用就放进显存跑；显存不足会自动少放几层到显存，没有独显/只有核显时自动改用 CPU。
+              运行模式保存后，下次启动应用生效。
+            </div>
+            <div class="model-list" id="modelList"></div>
+            <div class="row end" style="margin-top:10px">
+              <button class="btn ghost" id="openSetupBtn">模型文件管理与下载…</button>
+            </div>
+            <div class="hint muted small" style="margin-top:10px;line-height:1.85">
+              <b>质量优先：</b>识别质量只由模型、量化精度、提示词和输入图片分辨率决定。
+              低配电脑不会换小模型、不会降提示词、不会降低图片分辨率，只是自动少用显存或改用 CPU 计算——
+              用更长的等待时间，换同一套稳定可靠的识别与质量评估结果。
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">数据位置（全部在项目 / 应用目录内）</div>
+            <div class="kv"><span>项目根目录</span><code id="stRoot">-</code></div>
+            <div class="kv"><span>数据目录</span><code id="stData">-</code></div>
+            <div class="kv"><span>向量库</span><code id="stLance">-</code></div>
+            <div class="kv"><span>默认导出目录</span><code id="stExport">-</code></div>
+            <div class="row end">
+              <button class="btn ghost" id="openDataBtn">打开数据目录</button>
+              <button class="btn ghost" id="openExportBtn">打开导出目录</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">摄影师视角 · 质量评估</div>
+            <div class="kv"><span>评判松紧尺度</span>
+              <select id="qualityStrictness" class="filter-select">
+                <option value="宽松">宽松</option>
+                <option value="标准" selected>标准</option>
+                <option value="严格">严格</option>
+              </select>
+            </div>
+            <div class="kv"><span>质量提示词版本</span><b id="stQualityPrompt">-</b></div>
+            <div class="kv"><span>已评测 / 全部</span><b id="stQualityCount">-</b></div>
+            <div class="kv"><span>结论分布</span><b id="stQualityDist">-</b></div>
+            <div class="hint muted small" style="margin:8px 0 10px;line-height:1.8">
+              评判维度：对焦准确性（虚焦/跑焦）、构图端正与审美、景别与视角、主体明确度、曝光与光影色彩；
+              结合 RAW 原始数据判断高光/暗部可拉回空间与是否可修；按所选尺度给出 S/A/B/C/D 分级与好片/一般/废片结论。
+              松紧尺度会立即影响最终分级（阈值：宽松更宽容 / 严格更挑剔）。
+            </div>
+            <div class="row wrap">
+              <button class="btn primary" id="backfillQualityBtn">评估全部未评测图片</button>
+              <button class="btn ghost" id="recheckAllQualityBtn">全部重新评估</button>
+              <button class="btn ghost" id="refreshQualityBtn">刷新统计</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">支持格式</div>
+            <div class="hint muted small" style="line-height:1.9">
+              位图：JPG / JPEG / PNG / WEBP / BMP<br>
+              相机 RAW（解码查看 + 识别）：Sony ARW/SRF/SR2，Nikon NEF/NRW，Canon CR2/CR3/CRW，Fujifilm RAF，以及 DNG/ORF/RW2/PEF/SRW/3FR/ERF/KDC/MEF/MOS/MRW/IIQ/RWL
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 详情抽屉 -->
+  <div class="overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title" id="dTitle">详情</div>
+      <button class="icon-btn" id="drawerClose" title="关闭 (Esc)">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 原图查看 / 缩放灯箱 -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-actions">
+        <button class="lb-btn" id="lbPrev" title="上一张 (←)">◀ 上一张</button>
+        <span class="lb-counter" id="lbCounter"></span>
+        <button class="lb-btn" id="lbNext" title="下一张 (→)">下一张 ▶</button>
+        <button class="lb-btn lb-close" id="lbClose" title="关闭 (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" alt="原图" draggable="false">
+      <div class="lb-loading" id="lbLoading">正在加载原图…</div>
+    </div>
+    <div class="lb-toolbar">
+      <button class="lb-btn" id="lbZoomOut" title="缩小">−</button>
+      <span class="lb-pct" id="lbZoomPct">100%</span>
+      <button class="lb-btn" id="lbZoomIn" title="放大">＋</button>
+      <button class="lb-btn" id="lbFit">适应窗口</button>
+      <button class="lb-btn" id="lbActual">1:1 原大小</button>
+      <span class="lb-hint">滚轮缩放 · 按住拖动平移 · 双击切换 适应/100% · ←/→ 切换照片 · Esc 关闭</span>
+    </div>
+  </div>
+
+  <!-- 导出弹窗 -->
+  <div class="modal-overlay" id="exportOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">导出所选照片</div>
+        <button class="icon-btn" id="exportClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="kv"><span>已选图片</span><b id="exCount">0 张</b></div>
+        <div class="field">
+          <label>导出格式</label>
+          <div class="row wrap">
+            <label class="check"><input type="radio" name="format" value="both" checked> JSON + CSV</label>
+            <label class="check"><input type="radio" name="format" value="json"> 仅 JSON</label>
+            <label class="check"><input type="radio" name="format" value="csv"> 仅 CSV</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>导出到目录（会记住上次使用的目录）</label>
+          <div class="row">
+            <input id="exportDir" type="text" placeholder="默认 data\exports，或点击右侧浏览选择">
+            <button class="btn ghost" id="pickExportDirBtn">浏览…</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="exportDesc" checked> 包含完整描述文本</label>
+        <label class="check"><input type="checkbox" id="exportCopy"> 同时复制原文件副本到导出目录（原文件不动）</label>
+        <div class="export-result" id="exportResult" style="display:none"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="exportCancel">取消</button>
+        <button class="btn primary" id="exportGo">开始导出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal small-modal">
+      <div class="modal-head">
+        <div class="modal-title" id="delTitle">删除照片</div>
+        <button class="icon-btn" id="deleteClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="delDesc" style="margin:0;color:#4b5260"></p>
+        <label class="check"><input type="checkbox" id="deleteSource"> 同时删除磁盘上的原始照片文件（不可恢复！）</label>
+        <div class="warn" id="delWarn" style="display:none;margin:0">⚠️ 勾选后将永久删除原文件，无法找回，仅在你明确需要清理原片时勾选。默认只从图库移除记录，不碰原文件。</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="deleteCancel">取消</button>
+        <button class="btn danger-solid" id="deleteGo">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文件夹浏览器弹窗 -->
+  <div class="modal-overlay" id="folderOverlay">
+    <div class="modal folder-modal">
+      <div class="modal-head">
+        <div class="modal-title" id="folderTitle">选择文件夹 / 图片</div>
+        <button class="icon-btn" id="folderClose">✕</button>
+      </div>
+      <div class="folder-shortcuts" id="folderShortcuts"></div>
+      <div class="folder-drives" id="folderDrives"></div>
+      <div class="folder-bar">
+        <button class="btn ghost sm" id="folderUp" title="上一级">↑ 上一级</button>
+        <input id="folderPath" type="text" placeholder="输入路径后回车">
+        <button class="btn ghost sm" id="folderGo">前往</button>
+      </div>
+      <div class="folder-list" id="folderList"></div>
+      <div class="folder-foot">
+        <div class="row">
+          <span class="muted small" id="folderInfo"></span>
+        </div>
+        <div class="row">
+          <button class="btn ghost sm" id="folderFavBtn" title="把当前目录固定到快捷方式">★ 固定此目录</button>
+          <button class="btn ghost" id="folderCancel">取消</button>
+          <button class="btn primary" id="folderConfirm">选择此文件夹</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- /模型准备向导（首次使用或模型缺失时显示） -->
+  <div class="setup-overlay" id="setupOverlay">
+    <div class="setup-card">
+      <div class="setup-head">
+        <div>
+          <div class="setup-title">首次使用 · 准备本地模型</div>
+          <div class="setup-sub">ShotSage 完全离线运行：模型与推理都留在本机。下载后自动校验 SHA256，完成后自动启动识别服务。</div>
+        </div>
+        <span class="pill" id="setupStatePill">检测中…</span>
+      </div>
+      <div class="setup-body">
+        <div class="setup-model-list" id="setupModelList"></div>
+        <div class="setup-runtime" id="setupRuntime"></div>
+
+        <div class="setup-progress" id="setupProgress" style="display:none">
+          <div class="setup-progress-head">
+            <span id="setupProgressText">准备中…</span>
+            <b id="setupProgressPct">0%</b>
+          </div>
+          <div class="task-progress"><div class="task-progress-bar" id="setupProgressBar" style="width:0%"></div></div>
+          <div class="setup-progress-meta" id="setupProgressMeta"></div>
+          <details class="task-log setup-log"><summary>查看日志</summary><pre id="setupLogPre" style="margin:4px 0 0;white-space:pre-wrap;font-family:inherit"></pre></details>
+        </div>
+
+        <div id="setupForm">
+          <div class="setup-section-title">选择获取方式</div>
+          <div class="setup-sources" id="setupSources"></div>
+          <div class="setup-source-extra" id="setupSourceExtra"></div>
+          <label class="check setup-license">
+            <input type="checkbox" id="setupLicense">
+            <span>我已阅读并同意：Qwen2.5-VL 的 Apache-2.0 许可，以及 EmbeddingGemma 的 <b>Gemma Terms of Use</b>（非 OSI 许可，含使用限制，条款见 ai.google.dev/gemma/terms；模型页见 huggingface.co/google/embeddinggemma-300m）。</span>
+          </label>
+        </div>
+        <div class="setup-error" id="setupError" style="display:none"></div>
+      </div>
+      <div class="setup-foot">
+        <button class="btn ghost" id="setupLater">稍后再说（先进入应用）</button>
+        <span style="flex:1"></span>
+        <button class="btn ghost danger" id="setupCancelBtn" style="display:none">取消任务</button>
+        <button class="btn primary" id="setupStartBtn">开始下载并校验</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专题评审弹窗（图库勾选后打开） -->
+  <div class="modal-overlay" id="presetOverlay">
+    <div class="modal preset-modal">
+      <div class="modal-head">
+        <div class="modal-title">🎯 AI 专题评审</div>
+        <button class="icon-btn" id="presetClose">✕</button>
+      </div>
+      <div class="modal-body preset-modal-body">
+        <div class="preset-selected-line">已选 <b id="presetSelCount">0</b> 张照片 <span class="muted">· 只有点「开始专题评审」后才会运行；导入照片时不会自动触发，也不修改原图</span></div>
+        <div class="preset-cards" id="presetCards"></div>
+        <div class="preset-custom" id="presetCustomBox" style="display:none">
+          <label class="check" style="display:block;margin-bottom:4px">方案名称（可选）</label>
+          <input id="presetCustomName" type="text" placeholder="例如：朋友圈九宫格精选 / 逆光人像候选 / 壁纸级竖构图">
+          <label class="check" style="display:block;margin:10px 0 4px">评审标准（自然语言，可写权重）</label>
+          <textarea id="presetCustomPrompt" placeholder="用自然语言描述你想要什么样的照片，可以写维度与权重。例如：80% 看人物表情是否自然有感染力，20% 看背景是否干净不杂乱；闭眼、糊片直接淘汰。"></textarea>
+          <div class="preset-examples">
+            <span class="chip-label">试试：</span>
+            <button class="chip preset-ex" data-example="80% 看人物表情是否自然、有感染力，20% 看背景是否干净不杂乱；闭眼、糊片直接淘汰。">表情自然的人像</button>
+            <button class="chip preset-ex" data-example="找出适合做手机壁纸的竖构图风景：天空通透、地平线水平、主体突出、色彩干净，构图占 40%、光线占 30%、画质占 30%。">壁纸级风景</button>
+            <button class="chip preset-ex" data-example="我在挑鸟类摄影候选：眼睛必须合焦有眼神光（40%），动作瞬间好看（30%），背景干净虚化好（20%），羽毛细节清晰（10%）。">鸟类候选</button>
+          </div>
+          <div class="hint muted small" style="line-height:1.7">模型会把你的标准拆成 3–5 个维度逐项打分：写了百分比/权重就按你的比例，没写就自动分配；综合分 ≥80 推荐 / 60–79 可选 / &lt;60 淘汰。你的标准优先于通用摄影规则。</div>
+        </div>
+        <div class="preset-preview" id="presetPreview"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="presetCancel">取消</button>
+        <button class="btn primary" id="presetStart">开始专题评审</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
